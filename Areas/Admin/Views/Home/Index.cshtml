@@ -1,0 +1,59 @@
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="row">
+    <div class="col-md-4 stretch-card grid-margin">
+        <div class="card bg-gradient-danger card-img-holder text-white">
+            <div class="card-body">
+                <h4 class="font-weight-normal mb-3">
+                    Products <i class="mdi mdi-cart mdi-24px float-end"></i>
+                </h4>
+                <h2 class="mb-5">@ViewBag.ProductCount</h2>
+                <a class="card-text text-white" asp-area="Admin" asp-controller="Product" asp-action="Index">Manage products</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 stretch-card grid-margin">
+        <div class="card bg-gradient-info card-img-holder text-white">
+            <div class="card-body">
+                <h4 class="font-weight-normal mb-3">
+                    Categories <i class="mdi mdi-view-list mdi-24px float-end"></i>
+                </h4>
+                <h2 class="mb-5">@ViewBag.CategoryCount</h2>
+                <a class="card-text text-white" asp-area="Admin" asp-controller="Category" asp-action="Index">Manage categories</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 stretch-card grid-margin">
+        <div class="card bg-gradient-success card-img-holder text-white">
+            <div class="card-body">
+                <h4 class="font-weight-normal mb-3">
+                    Users <i class="mdi mdi-account-multiple mdi-24px float-end"></i>
+                </h4>
+                <h2 class="mb-5">@ViewBag.UserCount</h2>
+                @if (User.IsInRole(UserRole.Admin.ToString()))
+                {
+                    <a class="card-text text-white" asp-area="Admin" asp-controller="User" asp-action="Index">Manage users</a>
+                }
+                else
+                {
+                    <span class="card-text">Only admin can manage</span>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Quick Actions</h4>
+                <a class="btn btn-primary me-2" asp-area="Admin" asp-controller="Product" asp-action="Create">Create Product</a>
+                <a class="btn btn-info me-2" asp-area="Admin" asp-controller="Category" asp-action="Create">Create Category</a>
+                <a class="btn btn-light" asp-area="" asp-controller="Home" asp-action="Index">Go To Site</a>
+            </div>
+        </div>
+    </div>
+</div>

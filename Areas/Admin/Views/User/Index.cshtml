@@ -1,0 +1,70 @@
+@model List<UserItemVM>
+@{
+    ViewBag.Title = "Users & Roles";
+    int count = 0;
+    List<string> allRoles = ViewBag.Roles as List<string> ?? new List<string>();
+}
+
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Users &amp; Roles</h4>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Name Surname</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Roles</th>
+                                <th>Assign Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (UserItemVM user in Model)
+                            {
+                                count++;
+                                <tr>
+                                    <td>@count</td>
+                                    <td>@user.Name @user.Surname</td>
+                                    <td>@user.Username</td>
+                                    <td>@user.Email</td>
+                                    <td>
+                                        @foreach (string role in user.Roles)
+                                        {
+                                            <span class="badge bg-primary me-1">@role</span>
+                                        }
+                                        @if (user.Roles.Count == 0)
+                                        {
+                                            <span class="badge bg-secondary">No role</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @foreach (string role in allRoles)
+                                        {
+                                            if (!user.Roles.Contains(role))
+                                            {
+                                                <a class="btn btn-sm btn-outline-success mb-1"
+                                                   asp-area="Admin" asp-controller="User" asp-action="AssignRole"
+                                                   asp-route-id="@user.Id" asp-route-role="@role">@role</a>
+                                            }
+                                            else
+                                            {
+                                                <a class="btn btn-sm btn-outline-danger mb-1"
+                                                   asp-area="Admin" asp-controller="User" asp-action="RemoveRole"
+                                                   asp-route-id="@user.Id" asp-route-role="@role">Remove @role</a>
+                                            }
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

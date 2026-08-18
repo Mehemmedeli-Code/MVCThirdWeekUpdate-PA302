@@ -1,0 +1,56 @@
+@model List<CategoryItemVM>
+@{
+    ViewBag.Title = "Categories";
+    int count = 0;
+}
+
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Categories</h4>
+                <a class="btn btn-success mb-3" asp-area="Admin" asp-controller="Category" asp-action="Create">
+                    <i class="mdi mdi-plus"></i> Create
+                </a>
+
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Product Count</th>
+                                <th>Created At</th>
+                                <th>Settings</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (CategoryItemVM category in Model)
+                            {
+                                count++;
+                                <tr>
+                                    <td>@count</td>
+                                    <td>@category.Name</td>
+                                    <td>@category.ProductCount</td>
+                                    <td>@category.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                                    <td>
+                                        <a class="btn btn-warning btn-sm" asp-area="Admin" asp-controller="Category" asp-action="Update" asp-route-id="@category.Id">
+                                            <i class="mdi mdi-pen"></i>
+                                        </a>
+                                        @if (User.IsInRole(UserRole.Admin.ToString()))
+                                        {
+                                            <a class="btn btn-danger btn-sm" asp-area="Admin" asp-controller="Category" asp-action="Delete" asp-route-id="@category.Id"
+                                               onclick="return confirm('All products in this category will also be deleted. Are you sure?')">
+                                                <i class="mdi mdi-delete"></i>
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
